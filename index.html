@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Daily Edit – inspirace pro každý den</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f1ed;
+      color: #282522;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #292722;
+      color: white;
+      padding: 18px max(20px, calc((100% - 1050px) / 2));
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 12px;
+      color: #d9d3c8;
+      font-size: 12px;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .ad-label {
+      color: #8a8175;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .static-link {
+      display: block;
+      width: 728px;
+      max-width: 100%;
+      margin: 0 auto 34px;
+      line-height: 0;
+    }
+
+    .static-ad {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 728 / 90;
+      object-fit: cover;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 35px;
+      align-items: start;
+    }
+
+    article {
+      min-width: 0;
+      background: white;
+      padding: 28px;
+    }
+
+    article h1 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      line-height: 1.12;
+      margin: 0 0 16px;
+    }
+
+    .lead {
+      color: #6f685f;
+      line-height: 1.7;
+    }
+
+    .story {
+      line-height: 1.8;
+      color: #49443e;
+    }
+
+    .side {
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    iframe {
+      display: block;
+      width: 300px;
+      height: 250px;
+      border: 0;
+      flex: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #8a8175;
+      padding: 25px 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        width: 100%;
+        align-items: center;
+      }
+
+      article h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">DAILY EDIT</div>
+
+    <nav>
+      <span>ŽIVOTNÍ STYL</span>
+      <span>KULTURA</span>
+      <span>JÍDLO</span>
+      <span>INSPIRACE</span>
+    </nav>
+  </header>
+
+  <main>
+
+    <p class="ad-label">Reklama · varianta A</p>
+
+    <!-- STATICKY BANNER -->
+
+    <a class="static-link"
+       href="landing.html?utm_source=school_campaign&amp;utm_medium=display&amp;utm_campaign=summer_iced_latte&amp;utm_content=static_728x90"
+       target="_blank">
+
+      <img
+        class="static-ad"
+        src="banner-static.jpg"
+        width="728"
+        height="90"
+        alt="MOONBREW – Fresh taste, cool summer. Objev naši ledovou kávu.">
+
+    </a>
+
+    <div class="columns">
+
+      <article>
+
+        <h1>
+          Malé letní rituály, které zpříjemní každý den
+        </h1>
+
+        <p class="lead">
+          Někdy stačí jen zpomalit, najít si chvilku pro sebe
+          a dopřát si něco dobrého.
+        </p>
+
+        <p class="story">
+          Léto je ideální čas na jednoduché radosti.
+          Oblíbená hudba, chvíle s přáteli nebo osvěžující
+          nápoj dokážou proměnit obyčejné odpoledne
+          v příjemný zážitek.
+        </p>
+
+        <p class="story">
+          Vyzkoušejte nové chutě, objevujte zajímavá místa
+          a nezapomínejte si během dne udělat malou pauzu.
+        </p>
+
+      </article>
+
+      <!-- ANIMOVANY BANNER -->
+
+      <aside class="side">
+
+        <p class="ad-label">
+          Reklama · varianta B
+        </p>
+
+        <iframe
+          src="banner-animated.html"
+          title="Animovaný reklamní banner MOONBREW"
+          width="300"
+          height="250"
+          scrolling="no">
+        </iframe>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer>
+    Ukázkový studentský magazín ·
+    Reklamy jsou pouze součástí školního projektu.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MOONBREW – animovaný banner</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 300px;
+      height: 250px;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .ad {
+      position: relative;
+      display: block;
+      width: 300px;
+      height: 250px;
+      overflow: hidden;
+
+      color: #fff8ed;
+      text-decoration: none;
+
+      background: linear-gradient(
+        145deg,
+        #5a3927,
+        #b97842 60%,
+        #e8c79e
+      );
+
+      border: 1px solid #d5b48c;
+    }
+
+    .glow {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -45px;
+      top: 20px;
+      border-radius: 50%;
+      background: rgba(255,235,203,.22);
+      filter: blur(4px);
+    }
+
+    .brand {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+
+      color: #f7d9b2;
+      z-index: 2;
+    }
+
+    /* HLAVNI TEXT */
+
+    .headline {
+      position: absolute;
+      top: 58px;
+      left: 20px;
+
+      width: 145px;
+      margin: 0;
+
+      font-size: 21px;
+      line-height: 1.08;
+      font-weight: 800;
+
+      z-index: 2;
+
+      animation: appear .8s both;
+    }
+
+    /* POPISEK */
+
+    .sub {
+      position: absolute;
+      top: 137px;
+      left: 20px;
+
+      width: 142px;
+      margin: 0;
+
+      font-size: 11px;
+      line-height: 1.45;
+
+      color: #f9e9d4;
+
+      z-index: 2;
+
+      animation: appear 1.2s both;
+    }
+
+    /* TLACITKO */
+
+    .cta {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+
+      padding: 10px 17px;
+
+      border-radius: 22px;
+
+      background: #f3d9b8;
+      color: #4b2e1d;
+
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+
+      z-index: 3;
+
+      animation: pulse 1.8s infinite;
+    }
+
+    /* SKLENICE */
+
+    .cup {
+      position: absolute;
+      right: 23px;
+      top: 66px;
+
+      width: 82px;
+      height: 126px;
+
+      border: 3px solid rgba(255,255,255,.78);
+      border-top: 0;
+      border-radius: 8px 8px 23px 23px;
+
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.18),
+        rgba(255,240,220,.45)
+      );
+
+      box-shadow: 0 12px 25px rgba(35,20,10,.25);
+
+      transform: rotate(5deg);
+
+      z-index: 1;
+
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .coffee {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: 4px;
+
+      height: 78%;
+
+      border-radius: 4px 4px 18px 18px;
+
+      background: linear-gradient(
+        to bottom,
+        #b66b35 0%,
+        #7a421f 46%,
+        #e8c69b 100%
+      );
+    }
+
+    .ice {
+      position: absolute;
+      top: 10px;
+      left: 13px;
+
+      width: 21px;
+      height: 21px;
+
+      background: rgba(255,255,255,.78);
+      border-radius: 6px;
+
+      transform: rotate(25deg);
+    }
+
+    .ice.two {
+      left: 44px;
+      top: 20px;
+
+      width: 18px;
+      height: 18px;
+    }
+
+    /* KAVOVA ZRNA */
+
+    .bean {
+      position: absolute;
+
+      width: 10px;
+      height: 6px;
+
+      border-radius: 50%;
+      background: #54301d;
+
+      opacity: .8;
+      z-index: 2;
+
+      animation: drift 4s ease-in-out infinite;
+    }
+
+    .b1 {
+      right: 15px;
+      bottom: 24px;
+    }
+
+    .b2 {
+      right: 110px;
+      top: 35px;
+      animation-delay: 1s;
+    }
+
+    /* ANIMACE TEXTU */
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ANIMACE SKLENICE */
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(5deg);
+      }
+
+      50% {
+        transform: translateY(-7px) rotate(2deg);
+      }
+    }
+
+    /* ANIMACE TLACITKA */
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    /* ANIMACE KAVOVYCH ZRN */
+
+    @keyframes drift {
+      0%, 100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(25deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <a class="ad"
+     href="landing.html?utm_source=school_campaign&amp;utm_medium=display&amp;utm_campaign=summer_iced_latte&amp;utm_content=animated_300x250"
+     target="_top"
+     aria-label="Objevit MOONBREW">
+
+    <div class="glow"></div>
+
+    <div class="brand">
+      MOONBREW
+    </div>
+
+    <h1 class="headline">
+      FRESH TASTE.<br>
+      COOL SUMMER.
+    </h1>
+
+    <p class="sub">
+      Dopřej si osvěžení s naší ledovou kávou.
+    </p>
+
+    <div class="cup">
+
+      <div class="coffee"></div>
+
+      <div class="ice"></div>
+
+      <div class="ice two"></div>
+
+    </div>
+
+    <div class="bean b1"></div>
+    <div class="bean b2"></div>
+
+    <div class="cta">
+      OBJEVIT
+    </div>
+
+  </a>
+
+</body>
+</html>
